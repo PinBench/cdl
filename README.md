@@ -36,7 +36,7 @@ them — `color: red`, `resistance: 4k7` — with no idea which ones a propertie
 panel shows or how a colour is capitalized there.
 
 Turning a document into placed parts on a canvas, and back, is the app's side:
-`lib/cdl/` in [`pinbench_parts`](https://github.com/PinBench/parts).
+`lib/cdl/` in [`pinbench_parts`](https://github.com/PinBench/pinbench/tree/main/packages/pinbench_parts).
 
 ## The round-trip has to be exact
 
