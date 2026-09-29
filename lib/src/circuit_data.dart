@@ -3,12 +3,7 @@ import 'package:meta/meta.dart';
 /// A point on the canvas, in the `.cdl`'s pixels: a part's position, or one
 /// waypoint of a wire's route.
 @immutable
-class CdlPoint {
-  final double x;
-  final double y;
-
-  const CdlPoint(this.x, this.y);
-
+class const CdlPoint(final double x, final double y) {
   @override
   bool operator ==(Object other) => other is CdlPoint && other.x == x && other.y == y;
 
@@ -27,50 +22,26 @@ class CdlPoint {
 /// radians; the file writes degrees. [properties] are every other field of the
 /// element, as the file spells them — keys and values are the document's, not
 /// any application's.
-class PartData {
-  final String type;
-  final String id;
-  final CdlPoint position;
-  final double rotationAngle;
-  final bool flipHorizontal;
-  final bool flipVertical;
-  final Map<String, String>? properties;
-
-  PartData({
-    required this.type,
-    required this.id,
-    required this.position,
-    this.rotationAngle = 0.0,
-    this.flipHorizontal = false,
-    this.flipVertical = false,
-    this.properties,
-  });
-}
+class PartData({
+  required final String type,
+  required final String id,
+  required final CdlPoint position,
+  final double rotationAngle = 0.0,
+  final bool flipHorizontal = false,
+  final bool flipVertical = false,
+  final Map<String, String>? properties,
+});
 
 /// One `Wire { … }` element of a `.cdl` document: the two
 /// `partId.port` endpoints, a [color] name, and the waypoints of its route.
-class WireData {
-  final String fromId;
-  final String fromPort;
-  final String toId;
-  final String toPort;
-  final String color;
-  final List<CdlPoint> bendPoints;
-
-  WireData({
-    required this.fromId,
-    required this.fromPort,
-    required this.toId,
-    required this.toPort,
-    this.color = 'green',
-    this.bendPoints = const [],
-  });
-}
+class WireData({
+  required final String fromId,
+  required final String fromPort,
+  required final String toId,
+  required final String toPort,
+  final String color = 'green',
+  final List<CdlPoint> bendPoints = const [],
+});
 
 /// A whole `.cdl` document: its parts and wires, in file order.
-class CircuitData {
-  final List<PartData> parts;
-  final List<WireData> wires;
-
-  CircuitData({required this.parts, required this.wires});
-}
+class CircuitData({required final List<PartData> parts, required final List<WireData> wires});
