@@ -48,7 +48,7 @@ Circuit {
     test('reads position, rotation (to radians) and flip', () {
       final led = circuit.parts[1];
       expect(led.type, 'LED');
-      expect((led.x, led.y), (-30, -220));
+      expect(led.position, const CdlPoint(-30, -220));
       expect(led.rotationAngle, closeTo(math.pi / 2, 1e-9));
       expect(led.flipHorizontal, isTrue);
       expect(led.flipVertical, isFalse);
@@ -88,7 +88,7 @@ Circuit {
     test('writes whole numbers without a trailing .0', () {
       final text = CdlWriter.write(
         CircuitData(
-          parts: [PartData(type: 'LED', id: 'a', x: -320, y: 12.5)],
+          parts: [PartData(type: 'LED', id: 'a', position: const CdlPoint(-320, 12.5))],
           wires: [],
         ),
       );

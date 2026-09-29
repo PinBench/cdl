@@ -128,8 +128,7 @@ abstract final class CdlParser {
     return PartData(
       id: id,
       type: type,
-      x: x,
-      y: y,
+      position: CdlPoint(x, y),
       rotationAngle: rotation,
       flipHorizontal: flipHorizontal,
       flipVertical: flipVertical,

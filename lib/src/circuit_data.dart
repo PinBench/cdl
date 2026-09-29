@@ -23,14 +23,14 @@ class CdlPoint {
 /// type token (e.g. `LED`, `ArduinoUno`) and [id] the document-local name wires
 /// refer to it by.
 ///
-/// [rotationAngle] is in radians; the file writes degrees. [properties] are
-/// every other field of the element, as the file spells them — keys and
-/// values are the document's, not any application's.
+/// [position] is the element's `position: (x, y)`. [rotationAngle] is in
+/// radians; the file writes degrees. [properties] are every other field of the
+/// element, as the file spells them — keys and values are the document's, not
+/// any application's.
 class PartData {
   final String type;
   final String id;
-  final double x;
-  final double y;
+  final CdlPoint position;
   final double rotationAngle;
   final bool flipHorizontal;
   final bool flipVertical;
@@ -39,8 +39,7 @@ class PartData {
   PartData({
     required this.type,
     required this.id,
-    required this.x,
-    required this.y,
+    required this.position,
     this.rotationAngle = 0.0,
     this.flipHorizontal = false,
     this.flipVertical = false,

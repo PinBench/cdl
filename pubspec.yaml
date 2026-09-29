@@ -4,7 +4,7 @@ description: >-
   writer for the format users' saved circuits are in. Pure Dart — no Flutter —
   so an editor extension or a command-line tool can read and write .cdl files
   exactly as the app does.
-version: 0.1.0
+version: 0.2.0
 publish_to: none
 
 environment:

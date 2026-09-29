@@ -50,7 +50,7 @@ abstract final class CdlWriter {
   static void _writePart(StringBuffer buffer, PartData part) {
     buffer
       ..writeln('$_elementIndent${part.id} := ${part.type} {')
-      ..writeln('${_fieldIndent}position: (${_num(part.x)}, ${_num(part.y)});');
+      ..writeln('${_fieldIndent}position: (${_num(part.position.x)}, ${_num(part.position.y)});');
 
     if (part.rotationAngle != 0.0) {
       buffer.writeln('${_fieldIndent}rotation: ${_degrees(part.rotationAngle)};');
